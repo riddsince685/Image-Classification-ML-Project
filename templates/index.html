@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Vision Studio — Intelligent Image Recognition</title>
+    <meta name="description" content="Premium AI-Powered Image Recognition Studio with classification, object detection, Grad-CAM visualization, and neural network architecture exploration.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <!-- ═══════════════ Floating Particle Background ═══════════════ -->
+    <div id="particle-bg" class="particle-background" aria-hidden="true">
+        <div class="particle p1"></div>
+        <div class="particle p2"></div>
+        <div class="particle p3"></div>
+        <div class="particle p4"></div>
+        <div class="particle p5"></div>
+        <div class="particle p6"></div>
+        <div class="particle p7"></div>
+        <div class="particle p8"></div>
+    </div>
+
+    <!-- ═══════════════ Ambient Glow Orbs ═══════════════ -->
+    <div class="ambient-orb orb-purple" aria-hidden="true"></div>
+    <div class="ambient-orb orb-cyan" aria-hidden="true"></div>
+    <div class="ambient-orb orb-pink" aria-hidden="true"></div>
+
+    <!-- ═══════════════ Toast Container ═══════════════ -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <!-- ═══════════════ Main Application ═══════════════ -->
+    <div id="app" class="app-wrapper">
+
+        <!-- ─────────── Header / Hero ─────────── -->
+        <header id="app-header" class="app-header">
+            <div class="header-inner">
+                <div class="brand">
+                    <div class="brand-icon" aria-hidden="true">
+                        <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                            <defs>
+                                <linearGradient id="brand-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#7c3aed"/>
+                                    <stop offset="100%" stop-color="#06b6d4"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="2" y="2" width="36" height="36" rx="10" stroke="url(#brand-grad)" stroke-width="2.5" fill="none"/>
+                            <circle cx="14" cy="16" r="3" fill="#7c3aed"/>
+                            <circle cx="26" cy="16" r="3" fill="#06b6d4"/>
+                            <path d="M12 26 Q20 32 28 26" stroke="url(#brand-grad)" stroke-width="2" fill="none" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="brand-text">
+                        <h1 class="brand-title gradient-text">AI Vision Studio</h1>
+                        <p class="brand-tagline">Intelligent Image Recognition &amp; Analysis</p>
+                    </div>
+                </div>
+                <div class="header-status">
+                    <div id="server-status" class="status-indicator status-checking" title="Checking server...">
+                        <span class="status-dot"></span>
+                        <span class="status-label">Connecting…</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- ─────────── Tab Navigation ─────────── -->
+        <nav id="tab-navigation" class="tab-nav" role="tablist" aria-label="Main navigation">
+            <div class="tab-nav-inner">
+                <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="panel-classify" data-tab="classify" id="tab-classify">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5z"/><path d="M14 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1V5z"/><path d="M4 15a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-4z"/><circle cx="17.5" cy="17.5" r="2.5"/></svg>
+                    <span>Classification</span>
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-detect" data-tab="detect" id="tab-detect">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M9 3v18"/><path d="M3 9h18"/></svg>
+                    <span>Detection</span>
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-explorer" data-tab="explorer" id="tab-explorer">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="19" r="3"/><circle cx="19" cy="19" r="3"/><path d="M12 8v4m-4.5 3.5L10 13m7 2.5L14 13"/></svg>
+                    <span>Architecture</span>
+                </button>
+                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-dashboard" data-tab="dashboard" id="tab-dashboard">
+                    <svg class="tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 16l4-8 4 4 4-6"/></svg>
+                    <span>Dashboard</span>
+                </button>
+                <div class="tab-indicator" id="tab-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- ─────────── Main Content ─────────── -->
+        <main id="main-content" class="main-content">
+
+            <!-- ══════ Classification Panel ══════ -->
+            <section id="panel-classify" class="tab-panel active" role="tabpanel" aria-labelledby="tab-classify">
+                <div class="panel-grid two-col">
+                    <!-- Left: Upload -->
+                    <div class="panel-col">
+                        <div class="glass-card upload-card" id="classify-upload-card">
+                            <h2 class="card-title">
+                                <span class="title-icon">📸</span>
+                                Upload Image
+                            </h2>
+                            <div id="classify-dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop an image here or click to upload">
+                                <div class="dropzone-content">
+                                    <div class="dropzone-icon">
+                                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M32 44V20m0 0l-10 10m10-10l10 10" stroke-linecap="round" stroke-linejoin="round"/>
+                                            <path d="M8 40v10a6 6 0 0 0 6 6h36a6 6 0 0 0 6-6V40" stroke-linecap="round"/>
+                                        </svg>
+                                    </div>
+                                    <p class="dropzone-text">Drag &amp; drop an image here</p>
+                                    <p class="dropzone-subtext">or click to browse &middot; PNG, JPG, WEBP</p>
+                                </div>
+                                <input type="file" id="classify-file-input" class="file-input" accept="image/*" aria-hidden="true">
+                            </div>
+                            <div id="classify-preview-container" class="preview-container hidden">
+                                <div class="preview-wrapper">
+                                    <img id="classify-preview-img" class="preview-img" alt="Uploaded image preview">
+                                    <canvas id="classify-gradcam-canvas" class="gradcam-canvas hidden"></canvas>
+                                </div>
+                                <div class="preview-actions">
+                                    <button id="classify-clear-btn" class="btn btn-ghost" type="button">
+                                        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                                        Clear
+                                    </button>
+                                    <button id="classify-submit-btn" class="btn btn-primary" type="button">
+                                        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.707l-3-3a1 1 0 00-1.414 0l-3 3a1 1 0 001.414 1.414L9 9.414V13a1 1 0 102 0V9.414l1.293 1.293a1 1 0 001.414-1.414z"/></svg>
+                                        Classify
+                                    </button>
+                                </div>
+                            </div>
+                            <!-- Sample Images -->
+                            <div class="sample-images" id="classify-samples">
+                                <p class="sample-label">Or try a sample:</p>
+                                <div class="sample-grid">
+                                    <button class="sample-btn" data-sample="cat" type="button" title="Cat">🐱</button>
+                                    <button class="sample-btn" data-sample="dog" type="button" title="Dog">🐕</button>
+                                    <button class="sample-btn" data-sample="car" type="button" title="Car">🚗</button>
+                                    <button class="sample-btn" data-sample="flower" type="button" title="Flower">🌸</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Results -->
+                    <div class="panel-col">
+                        <div class="glass-card results-card" id="classify-results-card">
+                            <div class="card-header">
+                                <h2 class="card-title">
+                                    <span class="title-icon">🎯</span>
+                                    Classification Results
+                                </h2>
+                                <button id="classify-gradcam-btn" class="btn btn-secondary btn-sm hidden" type="button">
+                                    <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14"><path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/><path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/></svg>
+                                    Grad-CAM
+                                </button>
+                            </div>
+
+                            <!-- Skeleton Loading -->
+                            <div id="classify-skeleton" class="skeleton-container hidden">
+                                <div class="skeleton-bar"></div>
+                                <div class="skeleton-bar short"></div>
+                                <div class="skeleton-bar"></div>
+                                <div class="skeleton-bar shorter"></div>
+                                <div class="skeleton-bar short"></div>
+                            </div>
+
+                            <!-- Empty State -->
+                            <div id="classify-empty-state" class="empty-state">
+                                <div class="empty-icon">🔬</div>
+                                <p class="empty-text">Upload an image to see classification results</p>
+                                <p class="empty-subtext">Our model will identify the top-5 predicted classes with confidence scores</p>
+                            </div>
+
+                            <!-- Prediction Results -->
+                            <div id="classify-results" class="prediction-results hidden">
+                                <div id="classify-predictions-list" class="predictions-list"></div>
+                                <div id="classify-inference-info" class="inference-info"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ══════ Detection Panel ══════ -->
+            <section id="panel-detect" class="tab-panel" role="tabpanel" aria-labelledby="tab-detect">
+                <div class="panel-grid two-col">
+                    <!-- Left: Upload + Canvas -->
+                    <div class="panel-col">
+                        <div class="glass-card upload-card" id="detect-upload-card">
+                            <h2 class="card-title">
+                                <span class="title-icon">🔍</span>
+                                Detect Objects
+                            </h2>
+                            <div id="detect-dropzone" class="dropzone" role="button" tabindex="0" aria-label="Drop an image here or click to upload for detection">
+                                <div class="dropzone-content">
+                                    <div class="dropzone-icon">
+                                        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2">
+                                            <rect x="8" y="8" width="48" height="48" rx="4"/>
+                                            <rect x="16" y="20" width="16" height="12" rx="2" stroke-dasharray="4 2"/>
+                                            <rect x="36" y="30" width="12" height="16" rx="2" stroke-dasharray="4 2"/>
+                                        </svg>
+                                    </div>
+                                    <p class="dropzone-text">Drop image for object detection</p>
+                                    <p class="dropzone-subtext">Bounding boxes will be drawn on detected objects</p>
+                                </div>
+                                <input type="file" id="detect-file-input" class="file-input" accept="image/*" aria-hidden="true">
+                            </div>
+                            <div id="detect-preview-container" class="preview-container hidden">
+                                <div class="preview-wrapper detection-preview">
+                                    <canvas id="detect-canvas" class="detect-canvas"></canvas>
+                                </div>
+                                <div class="preview-actions">
+                                    <button id="detect-clear-btn" class="btn btn-ghost" type="button">
+                                        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/></svg>
+                                        Clear
+                                    </button>
+                                    <button id="detect-submit-btn" class="btn btn-primary" type="button">
+                                        <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M9 9a2 2 0 114 0 2 2 0 01-4 0z"/><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-13a4 4 0 00-3.446 6.032l-2.261 2.261a1 1 0 101.414 1.414l2.261-2.261A4 4 0 1011 5z" clip-rule="evenodd"/></svg>
+                                        Detect Objects
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Detection Results -->
+                    <div class="panel-col">
+                        <div class="glass-card results-card" id="detect-results-card">
+                            <h2 class="card-title">
+                                <span class="title-icon">📊</span>
+                                Detection Results
+                            </h2>
+
+                            <!-- Stats Cards -->
+                            <div id="detect-stats" class="stats-row hidden">
+                                <div class="stat-card glass-card-inner">
+                                    <span class="stat-value" id="detect-total-count">0</span>
+                                    <span class="stat-label">Objects Found</span>
+                                </div>
+                                <div class="stat-card glass-card-inner">
+                                    <span class="stat-value" id="detect-unique-classes">0</span>
+                                    <span class="stat-label">Unique Classes</span>
+                                </div>
+                                <div class="stat-card glass-card-inner">
+                                    <span class="stat-value" id="detect-avg-confidence">0%</span>
+                                    <span class="stat-label">Avg Confidence</span>
+                                </div>
+                                <div class="stat-card glass-card-inner">
+                                    <span class="stat-value" id="detect-inference-time">0ms</span>
+                                    <span class="stat-label">Inference Time</span>
+                                </div>
+                            </div>
+
+                            <!-- Skeleton Loading -->
+                            <div id="detect-skeleton" class="skeleton-container hidden">
+                                <div class="skeleton-bar"></div>
+                                <div class="skeleton-bar short"></div>
+                                <div class="skeleton-bar"></div>
+                            </div>
+
+                            <!-- Empty State -->
+                            <div id="detect-empty-state" class="empty-state">
+                                <div class="empty-icon">🎯</div>
+                                <p class="empty-text">Upload an image to detect objects</p>
+                                <p class="empty-subtext">Objects will be highlighted with color-coded bounding boxes</p>
+                            </div>
+
+                            <!-- Detection Table -->
+                            <div id="detect-results" class="detection-results hidden">
+                                <div class="table-wrapper">
+                                    <table id="detect-table" class="detect-table">
+                                        <thead>
+                                            <tr>
+                                                <th data-sort="color" class="th-color"></th>
+                                                <th data-sort="class">Class</th>
+                                                <th data-sort="confidence">Confidence</th>
+                                                <th data-sort="dimensions">Box Size</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="detect-table-body"></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ══════ Architecture Explorer Panel ══════ -->
+            <section id="panel-explorer" class="tab-panel" role="tabpanel" aria-labelledby="tab-explorer">
+                <div class="explorer-layout">
+                    <!-- Network Diagram -->
+                    <div class="glass-card explorer-main" id="explorer-diagram-card">
+                        <div class="card-header">
+                            <h2 class="card-title">
+                                <span class="title-icon">🧠</span>
+                                Neural Network Architecture
+                            </h2>
+                            <div class="explorer-controls">
+                                <span id="explorer-model-name" class="model-name-badge">Loading…</span>
+                                <span id="explorer-param-count" class="param-badge">— params</span>
+                            </div>
+                        </div>
+                        <!-- Legend -->
+                        <div id="explorer-legend" class="explorer-legend">
+                            <div class="legend-item"><span class="legend-dot" style="background:#7c3aed"></span>Conv2D</div>
+                            <div class="legend-item"><span class="legend-dot" style="background:#06b6d4"></span>Dense</div>
+                            <div class="legend-item"><span class="legend-dot" style="background:#ec4899"></span>Pooling</div>
+                            <div class="legend-item"><span class="legend-dot" style="background:#f97316"></span>BatchNorm</div>
+                            <div class="legend-item"><span class="legend-dot" style="background:#64748b"></span>Other</div>
+                        </div>
+                        <!-- SVG Canvas -->
+                        <div id="explorer-canvas-wrapper" class="explorer-canvas-wrapper">
+                            <svg id="explorer-svg" class="explorer-svg" xmlns="http://www.w3.org/2000/svg"></svg>
+                            <div id="explorer-loading" class="explorer-loading">
+                                <div class="spinner"></div>
+                                <p>Loading model architecture…</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Layer Info Sidebar -->
+                    <aside id="explorer-sidebar" class="glass-card explorer-sidebar">
+                        <h3 class="sidebar-title">Layer Details</h3>
+                        <div id="explorer-layer-info" class="layer-info">
+                            <div class="layer-info-empty">
+                                <span class="empty-icon">👆</span>
+                                <p>Click on a layer node to see details</p>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- ══════ Dashboard Panel ══════ -->
+            <section id="panel-dashboard" class="tab-panel" role="tabpanel" aria-labelledby="tab-dashboard">
+                <!-- Model Info Cards -->
+                <div class="dashboard-info-row" id="dashboard-info-cards">
+                    <div class="glass-card info-card">
+                        <div class="info-icon gradient-bg">🏗️</div>
+                        <div class="info-body">
+                            <span class="info-value" id="dash-model-name">MobileNetV2</span>
+                            <span class="info-label">Model Architecture</span>
+                        </div>
+                    </div>
+                    <div class="glass-card info-card">
+                        <div class="info-icon gradient-bg">⚙️</div>
+                        <div class="info-body">
+                            <span class="info-value" id="dash-total-params">—</span>
+                            <span class="info-label">Total Parameters</span>
+                        </div>
+                    </div>
+                    <div class="glass-card info-card">
+                        <div class="info-icon gradient-bg">📐</div>
+                        <div class="info-body">
+                            <span class="info-value" id="dash-input-size">224 × 224 × 3</span>
+                            <span class="info-label">Input Size</span>
+                        </div>
+                    </div>
+                    <div class="glass-card info-card">
+                        <div class="info-icon gradient-bg">🎯</div>
+                        <div class="info-body">
+                            <span class="info-value" id="dash-output-classes">1000</span>
+                            <span class="info-label">Output Classes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts Grid -->
+                <div class="dashboard-charts-grid">
+                    <div class="glass-card chart-card" id="chart-inference-card">
+                        <h3 class="card-title card-title-sm">⏱️ Inference Time Comparison</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-inference-time"></canvas>
+                        </div>
+                        <p class="chart-caption" id="chart-inference-caption">Run classification or detection to see timing data</p>
+                    </div>
+                    <div class="glass-card chart-card" id="chart-confidence-card">
+                        <h3 class="card-title card-title-sm">📊 Confidence Distribution</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-confidence-dist"></canvas>
+                        </div>
+                        <p class="chart-caption" id="chart-confidence-caption">Classification confidence breakdown will appear here</p>
+                    </div>
+                    <div class="glass-card chart-card" id="chart-detection-card">
+                        <h3 class="card-title card-title-sm">🔍 Detection Class Distribution</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-detection-classes"></canvas>
+                        </div>
+                        <p class="chart-caption" id="chart-detection-caption">Detection class counts will appear here</p>
+                    </div>
+                    <div class="glass-card chart-card" id="chart-radar-card">
+                        <h3 class="card-title card-title-sm">📡 Model Characteristics</h3>
+                        <div class="chart-wrapper">
+                            <canvas id="chart-model-radar"></canvas>
+                        </div>
+                        <p class="chart-caption">MobileNetV2 performance profile</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- ─────────── Footer ─────────── -->
+        <footer id="app-footer" class="app-footer">
+            <div class="footer-inner">
+                <div class="footer-brand">
+                    <span class="gradient-text footer-logo">AI Vision Studio</span>
+                    <span class="footer-copy">&copy; 2026 &middot; Powered by Deep Learning</span>
+                </div>
+                <div class="tech-badges">
+                    <span class="badge">TensorFlow</span>
+                    <span class="badge">MobileNetV2</span>
+                    <span class="badge">Flask</span>
+                    <span class="badge">Chart.js</span>
+                    <span class="badge">Grad-CAM</span>
+                </div>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="github-link" aria-label="View on GitHub">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                </a>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ═══════════════ Scripts ═══════════════ -->
+    <script src="/static/js/app.js"></script>
+    <script src="/static/js/classifier.js"></script>
+    <script src="/static/js/detector.js"></script>
+    <script src="/static/js/explorer.js"></script>
+    <script src="/static/js/charts.js"></script>
+</body>
+</html>
